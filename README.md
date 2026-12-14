@@ -35,10 +35,10 @@ active = [f["properties"] for f in tfrs["features"] if f["properties"]["active_n
 print(len(active), "active TFR areas")
 ```
 
-JavaScript / MapLibre / Leaflet:
+JavaScript in the browser / MapLibre / Leaflet (release downloads send no CORS headers, so browsers read the copy on the `data` branch, which is replaced on every build):
 
 ```js
-const url = "https://github.com/Mattbusel/faa-tfr-geojson/releases/latest/download/tfr.geojson";
+const url = "https://raw.githubusercontent.com/Mattbusel/faa-tfr-geojson/data/tfr.geojson";
 const tfrs = await (await fetch(url)).json();
 map.addSource("tfr", { type: "geojson", data: tfrs });
 map.addLayer({ id: "tfr", type: "fill", source: "tfr", paint: { "fill-color": "#d33", "fill-opacity": 0.25 } });

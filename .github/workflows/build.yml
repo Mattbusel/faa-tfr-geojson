@@ -55,3 +55,12 @@ jobs:
           else
             gh release create "$tag" out/* --latest --title "TFRs $(date -u +%Y-%m-%d)" --notes "$notes"
           fi
+      - name: Browser copy (raw.githubusercontent.com sends CORS headers; release assets do not)
+        run: |
+          cd out
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "TFRs $(python -c "import json; print(json.load(open('manifest.json'))['generated_utc'])")"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data:data
