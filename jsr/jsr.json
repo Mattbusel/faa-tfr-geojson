@@ -1,0 +1,7 @@
+{
+  "name": "@tensorust/faa-tfr",
+  "version": "0.1.0",
+  "license": "MIT",
+  "exports": "./mod.ts",
+  "publish": { "include": ["mod.ts", "README.md", "LICENSE"] }
+}

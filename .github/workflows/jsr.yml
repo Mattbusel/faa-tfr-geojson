@@ -1,0 +1,22 @@
+name: jsr
+# Publishes jsr/ as @tensorust/faa-tfr with GitHub OIDC (no token) when a jsr-v* tag is pushed, or by hand.
+on:
+  push:
+    tags: ["jsr-v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: jsr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --experimental-strip-types mod_test.ts
+      - run: npx -y jsr publish
