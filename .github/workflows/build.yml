@@ -1,10 +1,10 @@
 name: build
 
-# Every 3 hours: rebuild the feed from tfr.faa.gov and publish it on the day's data-YYYY-MM-DD release, marked
+# Every hour: rebuild the feed from tfr.faa.gov and publish it on the day's data-YYYY-MM-DD release, marked
 # latest, so https://github.com/Mattbusel/faa-tfr-geojson/releases/latest/download/<file> is always current.
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -42,7 +42,7 @@ jobs:
           added=$(python -c "import json; c=json.load(open('out/changes.json')); print(len(c['added']))")
           removed=$(python -c "import json; c=json.load(open('out/changes.json')); print(len(c['removed']))")
           total=$(python -c "import json; print(json.load(open('out/manifest.json'))['tfrs'])")
-          notes="FAA Temporary Flight Restrictions, rebuilt every 3 hours. ${total} TFRs in the latest build (+${added} / -${removed} since the build before it).
+          notes="FAA Temporary Flight Restrictions, rebuilt every hour. ${total} TFRs in the latest build (+${added} / -${removed} since the build before it).
 
           Stable URLs: https://github.com/${{ github.repository }}/releases/latest/download/tfr.geojson (also tfr.kml, tfr.json, tfr.csv, changes.json, manifest.json).
 

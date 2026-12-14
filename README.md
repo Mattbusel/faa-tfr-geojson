@@ -1,6 +1,6 @@
 # faa-tfr-geojson: every current FAA TFR as GeoJSON, at one stable URL
 
-Every Temporary Flight Restriction on [tfr.faa.gov](https://tfr.faa.gov), rebuilt every 3 hours into GeoJSON, KML, JSON and CSV, with each area's polygon (circles drawn out), floor and ceiling with their reference (AGL, MSL, FL), effective and expiry times in UTC, and what changed since the build before. No API key, no scraper to run yourself.
+Every Temporary Flight Restriction on [tfr.faa.gov](https://tfr.faa.gov), rebuilt every hour into GeoJSON, KML, JSON and CSV, with each area's polygon (circles drawn out), floor and ceiling with their reference (AGL, MSL, FL), effective and expiry times in UTC, and what changed since the build before. No API key, no scraper to run yourself.
 
 ```
 https://github.com/Mattbusel/faa-tfr-geojson/releases/latest/download/tfr.geojson
@@ -50,7 +50,7 @@ Pin a day: every build is attached to that day's `data-YYYY-MM-DD` release, so `
 
 ## Live, checked against your flights
 
-This feed is a snapshot every 3 hours. [UAS Pro](https://uas.tensorust.com/?channel=faa-tfr-geojson&utm_source=faa-tfr-geojson) checks drone tracks against TFRs and the rest of FAA airspace (controlled airspace, LAANC ceilings, special use, national defense areas, stadiums) as they are now, detects spoofed Remote ID, keeps every TFR's history and pushes a webhook when a TFR is issued over your sites.
+This feed is an hourly snapshot. [UAS Pro](https://uas.tensorust.com/?channel=faa-tfr-geojson&utm_source=faa-tfr-geojson) checks drone tracks against TFRs and the rest of FAA airspace (controlled airspace, LAANC ceilings, special use, national defense areas, stadiums) as they are now, detects spoofed Remote ID, keeps every TFR's history and pushes a webhook when a TFR is issued over your sites.
 
 ## Not for navigation
 

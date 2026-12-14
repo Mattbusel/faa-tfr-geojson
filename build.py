@@ -142,6 +142,8 @@ def parse_detail(xml: str) -> tuple[dict, list[dict]]:
             floor *= 100
         if ceil is not None and ceil_unit == "FL":
             ceil *= 100
+        floor = int(floor) if floor is not None and floor == int(floor) else floor
+        ceil = int(ceil) if ceil is not None and ceil == int(ceil) else ceil
         areas.append(
             {
                 "area": first(g, "txtName") or f"Area {gi + 1}",
