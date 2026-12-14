@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this, please cite it as below."
+type: software
+title: "FAA TFR GeoJSON: every current FAA Temporary Flight Restriction as GeoJSON, KML, JSON and CSV (builder and hourly feed)"
+authors:
+  - name: "Tensorust LLC"
+repository-code: "https://github.com/Mattbusel/faa-tfr-geojson"
+url: "https://github.com/Mattbusel/faa-tfr-geojson/releases/latest"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - "Temporary Flight Restrictions"
+  - "TFR"
+  - "FAA"
+  - "airspace"
+  - "GeoJSON"
+  - "KML"
+  - "drones"
+  - "UAS"
+  - "aviation"
+  - "open data"

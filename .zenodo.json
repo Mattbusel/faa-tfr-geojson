@@ -1,0 +1,43 @@
+{
+  "upload_type": "software",
+  "title": "FAA TFR GeoJSON: every current FAA Temporary Flight Restriction as GeoJSON, KML, JSON and CSV (builder and hourly feed)",
+  "description": "<p>Every current FAA Temporary Flight Restriction (TFR) as GeoJSON, KML, JSON and CSV at one stable URL, rebuilt every hour from tfr.faa.gov, with a changes file listing TFRs added and removed since the previous build.</p><p>Each Zenodo version archives the builder, its tests and the GitHub workflow at the tagged release. The current files (tfr.geojson, tfr.kml, tfr.json, tfr.csv, changes.json, manifest.json) are always at https://github.com/Mattbusel/faa-tfr-geojson/releases/latest</p><p>Not an official FAA product. Code: MIT. Compiled data: CC BY 4.0 (attribute \"faa-tfr-geojson\"); the FAA source data is public domain.</p><p>Remote ID fusion, spoofing detection and FAA airspace alerts: Tensorust UAS Pro, https://uas.tensorust.com/?utm_source=zenodo&utm_medium=record&channel=zenodo</p>",
+  "creators": [
+    {
+      "name": "Tensorust LLC"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "Temporary Flight Restrictions",
+    "TFR",
+    "FAA",
+    "airspace",
+    "GeoJSON",
+    "KML",
+    "drones",
+    "UAS",
+    "aviation",
+    "open data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Mattbusel/faa-tfr-geojson/releases/latest",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://tfr.faa.gov/",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://uas.tensorust.com/?utm_source=zenodo&utm_medium=record&channel=zenodo",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}
