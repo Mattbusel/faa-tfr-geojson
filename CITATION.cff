@@ -4,6 +4,11 @@ type: software
 title: "FAA TFR GeoJSON: every current FAA Temporary Flight Restriction as GeoJSON, KML, JSON and CSV (builder and hourly feed)"
 authors:
   - name: "Tensorust LLC"
+doi: "10.5281/zenodo.25210396"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25210396"
+    description: "Concept DOI on Zenodo: resolves to the latest monthly snapshot; each snapshot also has its own version DOI."
 repository-code: "https://github.com/Mattbusel/faa-tfr-geojson"
 url: "https://github.com/Mattbusel/faa-tfr-geojson/releases/latest"
 license:
