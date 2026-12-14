@@ -333,6 +333,10 @@ def main(argv: list[str]) -> int:
     manifest = {
         "name": "faa-tfr-geojson",
         "generated_utc": gj["generated_utc"],
+        # Freshness contract: rebuilt hourly; a watchdog re-runs the build if no run succeeded in 70 minutes.
+        # Treat the feed as stale once the clock passes stale_after_utc.
+        "refresh_interval_minutes": 60,
+        "stale_after_utc": (now + dt.timedelta(minutes=120)).isoformat().replace("+00:00", "Z"),
         "tfrs": len(records),
         "areas_with_geometry": len(features),
         "tfrs_without_geometry": no_geom,
