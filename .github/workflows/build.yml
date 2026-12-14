@@ -46,7 +46,7 @@ jobs:
 
           Stable URLs: https://github.com/${{ github.repository }}/releases/latest/download/tfr.geojson (also tfr.kml, tfr.json, tfr.csv, changes.json, manifest.json).
 
-          Need it live, checked against your drone tracks, or pushed to a webhook when a TFR is issued over your sites? https://uas.tensorust.com/?channel=faa-tfr-geojson
+          Need it live, checked against your drone tracks, or pushed to a webhook when a TFR is issued over your sites? https://uas.tensorust.com/?channel=faa-tfr-geojson&utm_source=faa-tfr-geojson
 
           Not for navigation."
           if gh release view "$tag" >/dev/null 2>&1; then

@@ -35,7 +35,7 @@ REPO = "https://github.com/Mattbusel/faa-tfr-geojson"
 PREMIUM = {
     "what": "Live (minutes, not hours) TFR and FAA airspace checks for drone tracks, Remote ID spoofing detection, "
     "webhook alerts when a TFR is issued over your sites, and the full TFR history",
-    "url": "https://uas.tensorust.com/?channel=faa-tfr-geojson",
+    "url": "https://uas.tensorust.com/?channel=faa-tfr-geojson&utm_source=faa-tfr-geojson",
 }
 NM_M = 1852.0
 FT_M = 0.3048

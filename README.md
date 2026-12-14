@@ -50,7 +50,7 @@ Pin a day: every build is attached to that day's `data-YYYY-MM-DD` release, so `
 
 ## Live, checked against your flights
 
-This feed is a snapshot every 3 hours. [UAS Pro](https://uas.tensorust.com/?channel=faa-tfr-geojson) checks drone tracks against TFRs and the rest of FAA airspace (controlled airspace, LAANC ceilings, special use, national defense areas, stadiums) as they are now, detects spoofed Remote ID, keeps every TFR's history and pushes a webhook when a TFR is issued over your sites.
+This feed is a snapshot every 3 hours. [UAS Pro](https://uas.tensorust.com/?channel=faa-tfr-geojson&utm_source=faa-tfr-geojson) checks drone tracks against TFRs and the rest of FAA airspace (controlled airspace, LAANC ceilings, special use, national defense areas, stadiums) as they are now, detects spoofed Remote ID, keeps every TFR's history and pushes a webhook when a TFR is issued over your sites.
 
 ## Not for navigation
 
