@@ -44,6 +44,8 @@ map.addSource("tfr", { type: "geojson", data: tfrs });
 map.addLayer({ id: "tfr", type: "fill", source: "tfr", paint: { "fill-color": "#d33", "fill-opacity": 0.25 } });
 ```
 
+Rust: the [`faa-tfr`](https://crates.io/crates/faa-tfr) crate parses this file and answers "is this point inside an active TFR at this altitude and time?".
+
 GitHub Actions (fail a flight-plan check when a waypoint is inside an active TFR): download the file in a step and test your points against `active_now` features with any point-in-polygon library.
 
 Pin a day: every build is attached to that day's `data-YYYY-MM-DD` release, so `releases/download/data-2026-12-14/tfr.geojson` stays fixed.
