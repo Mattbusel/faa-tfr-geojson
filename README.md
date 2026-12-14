@@ -1,6 +1,6 @@
 # faa-tfr-geojson: every current FAA TFR as GeoJSON, at one stable URL
 
-Every Temporary Flight Restriction on [tfr.faa.gov](https://tfr.faa.gov), rebuilt every 3 hours into GeoJSON, JSON and CSV, with each area's polygon (circles drawn out), floor and ceiling with their reference (AGL, MSL, FL), effective and expiry times in UTC, and what changed since the build before. No API key, no scraper to run yourself.
+Every Temporary Flight Restriction on [tfr.faa.gov](https://tfr.faa.gov), rebuilt every 3 hours into GeoJSON, KML, JSON and CSV, with each area's polygon (circles drawn out), floor and ceiling with their reference (AGL, MSL, FL), effective and expiry times in UTC, and what changed since the build before. No API key, no scraper to run yourself.
 
 ```
 https://github.com/Mattbusel/faa-tfr-geojson/releases/latest/download/tfr.geojson
@@ -11,10 +11,11 @@ https://github.com/Mattbusel/faa-tfr-geojson/releases/latest/download/tfr.geojso
 | `tfr.geojson` | One feature per TFR area: `notam_id`, `type` (SECURITY, VIP, HAZARDS, SPACE OPERATIONS, SPECIAL...), `area`, `floor_ft`/`floor_ref`, `ceiling_ft`/`ceiling_ref`, `effective_utc`, `expires_utc`, `active_now`, `surface_floor`, `faa_url` |
 | `tfr.json` | Every TFR with all its areas, the FAA part (91.141, 99.7, 91.137...), issue time and the NOTAM text, including text-only TFRs that have no drawable area |
 | `tfr.csv` | One row per area, the same fields as the GeoJSON without geometry |
+| `tfr.kml` | The same areas for Google Earth and ATAK/WinTAK/iTAK: add the stable URL as a KML network link and it refreshes itself; active TFRs are filled, upcoming ones outlined |
 | `changes.json` | TFRs added, removed and modified since the previous build |
 | `manifest.json` | Counts by type, TFRs without geometry, sha256 of every file |
 
-Why it exists: the FAA publishes TFRs as one XML document per NOTAM, and its map layer leaves out a quarter of them. Dozens of projects (EFBs, TAK plugins, paraglider and drone apps, ADS-B maps) each run their own scraper against it. This is one maintained build anyone can read.
+Why it exists: the FAA publishes TFRs as one XML document per NOTAM; its map layer has no altitudes or times and leaves out about a quarter of the list (on Dec 14 2026, 15 of 57, mostly TFRs defined only in text, which this feed keeps with their NOTAM text). Dozens of projects (EFBs, TAK plugins, paraglider and drone apps, ADS-B maps) each run their own scraper against it. This is one maintained build anyone can read.
 
 ## Use it
 

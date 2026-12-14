@@ -44,7 +44,7 @@ jobs:
           total=$(python -c "import json; print(json.load(open('out/manifest.json'))['tfrs'])")
           notes="FAA Temporary Flight Restrictions, rebuilt every 3 hours. ${total} TFRs in the latest build (+${added} / -${removed} since the build before it).
 
-          Stable URLs: https://github.com/${{ github.repository }}/releases/latest/download/tfr.geojson (also tfr.json, tfr.csv, changes.json, manifest.json).
+          Stable URLs: https://github.com/${{ github.repository }}/releases/latest/download/tfr.geojson (also tfr.kml, tfr.json, tfr.csv, changes.json, manifest.json).
 
           Need it live, checked against your drone tracks, or pushed to a webhook when a TFR is issued over your sites? https://uas.tensorust.com/?channel=faa-tfr-geojson
 

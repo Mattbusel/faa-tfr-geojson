@@ -174,6 +174,51 @@ def wfs_geometry() -> dict[str, list]:
     return out
 
 
+KML_STYLE = {"SECURITY": "7f0000ff", "VIP": "7f0000ff", "HAZARDS": "7f00a5ff", "SPACE OPERATIONS": "7fff00ff"}
+
+
+def kml(features: list[dict], generated: str) -> str:
+    """KML for Google Earth and ATAK/WinTAK/iTAK (add it as a network link to the stable URL)."""
+    from xml.sax.saxutils import escape
+
+    def ring(r):
+        return " ".join(f"{x},{y},0" for x, y in r)
+
+    marks = []
+    for f in features:
+        p, g = f["properties"], f["geometry"]
+        polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+        lims = f"{p.get('floor_ft') if p.get('floor_ft') is not None else '?'} ft {p.get('floor_ref') or ''} to " \
+               f"{p.get('ceiling_ft') if p.get('ceiling_ft') is not None else '?'} ft {p.get('ceiling_ref') or ''}"
+        desc = f"{p.get('description') or ''}\n{p.get('area')}: {lims}\nEffective {p.get('effective_utc') or 'n/a'}, " \
+               f"expires {p.get('expires_utc') or 'n/a'} (UTC)\n{p.get('faa_url')}"
+        geo = "".join(
+            "<Polygon><outerBoundaryIs><LinearRing><coordinates>" + ring(poly[0]) + "</coordinates></LinearRing></outerBoundaryIs>"
+            + "".join("<innerBoundaryIs><LinearRing><coordinates>" + ring(h) + "</coordinates></LinearRing></innerBoundaryIs>" for h in poly[1:])
+            + "</Polygon>"
+            for poly in polys
+        )
+        style = "#" + ("active" if p.get("active_now") else "later") + "_" + str(p.get("type") or "OTHER").replace(" ", "_")
+        marks.append(
+            f"<Placemark><name>{escape('TFR ' + p['notam_id'] + ' ' + str(p.get('type') or ''))}</name>"
+            f"<description>{escape(desc)}</description><styleUrl>{style}</styleUrl>"
+            f"<MultiGeometry>{geo}</MultiGeometry></Placemark>"
+        )
+    styles = []
+    for t in ["SECURITY", "VIP", "HAZARDS", "SPACE OPERATIONS", "SPECIAL", "OTHER"]:
+        c = KML_STYLE.get(t, "7f00ffff")
+        for state, fill in (("active", "1"), ("later", "0")):
+            styles.append(
+                f'<Style id="{state}_{t.replace(" ", "_")}"><LineStyle><color>{"ff" + c[2:]}</color><width>2</width></LineStyle>'
+                f'<PolyStyle><color>{c}</color><fill>{fill}</fill></PolyStyle></Style>'
+            )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document>'
+        f"<name>FAA TFRs {escape(generated)}</name><description>faa-tfr-geojson, {escape(REPO)}. Not for navigation.</description>"
+        + "".join(styles) + "".join(marks) + "</Document></kml>"
+    )
+
+
 def active(now: dt.datetime, eff: str | None, exp: str | None) -> bool:
     def p(s):
         try:
@@ -267,6 +312,8 @@ def main(argv: list[str]) -> int:
         w.writeheader()
         w.writerows(rows)
 
+    (out / "tfr.kml").write_text(kml(features, gj["generated_utc"]), encoding="utf-8")
+
     # Changes against the previous build.
     prev = {t["notam_id"]: t for t in (previous or {}).get("tfrs", [])}
     cur = {t["notam_id"]: t for t in records}
@@ -297,7 +344,7 @@ def main(argv: list[str]) -> int:
         "premium": PREMIUM,
         "disclaimer": "Not for navigation. Always get an official briefing (1800wxbrief.com) before flight.",
     }
-    for name in ("tfr.geojson", "tfr.json", "tfr.csv", "changes.json"):
+    for name in ("tfr.geojson", "tfr.json", "tfr.csv", "tfr.kml", "changes.json"):
         b = (out / name).read_bytes()
         manifest["files"][name] = {"bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
