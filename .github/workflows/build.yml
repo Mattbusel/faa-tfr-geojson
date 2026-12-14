@@ -1,0 +1,57 @@
+name: build
+
+# Every 3 hours: rebuild the feed from tfr.faa.gov and publish it on the day's data-YYYY-MM-DD release, marked
+# latest, so https://github.com/Mattbusel/faa-tfr-geojson/releases/latest/download/<file> is always current.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [build.py, .github/workflows/build.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Previous build
+        run: |
+          curl -sfL -o /tmp/previous.json \
+            https://github.com/${{ github.repository }}/releases/latest/download/tfr.json || rm -f /tmp/previous.json
+      - name: Build
+        run: python build.py out --previous /tmp/previous.json
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="data-$(date -u +%Y-%m-%d)"
+          added=$(python -c "import json; c=json.load(open('out/changes.json')); print(len(c['added']))")
+          removed=$(python -c "import json; c=json.load(open('out/changes.json')); print(len(c['removed']))")
+          total=$(python -c "import json; print(json.load(open('out/manifest.json'))['tfrs'])")
+          notes="FAA Temporary Flight Restrictions, rebuilt every 3 hours. ${total} TFRs in the latest build (+${added} / -${removed} since the build before it).
+
+          Stable URLs: https://github.com/${{ github.repository }}/releases/latest/download/tfr.geojson (also tfr.json, tfr.csv, changes.json, manifest.json).
+
+          Need it live, checked against your drone tracks, or pushed to a webhook when a TFR is issued over your sites? https://uas.tensorust.com/?channel=faa-tfr-geojson
+
+          Not for navigation."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" out/* --clobber
+            gh release edit "$tag" --latest --notes "$notes"
+          else
+            gh release create "$tag" out/* --latest --title "TFRs $(date -u +%Y-%m-%d)" --notes "$notes"
+          fi
