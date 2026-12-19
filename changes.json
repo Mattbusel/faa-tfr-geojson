@@ -1,0 +1,38 @@
+{
+ "generated_utc": "2026-12-19T12:45:52Z",
+ "previous_generated_utc": "2026-12-19T11:30:47Z",
+ "added": [],
+ "removed": [
+  {
+   "notam_id": "6/3489",
+   "type": "SPACE OPERATIONS",
+   "description": "Cape Canaveral, FL, Saturday, December 19, 2026 Local"
+  },
+  {
+   "notam_id": "6/3490",
+   "type": "SPACE OPERATIONS",
+   "description": "Cape Canaveral, FL, Monday, December 21, 2026 Local"
+  },
+  {
+   "notam_id": "6/3491",
+   "type": "SPACE OPERATIONS",
+   "description": "Cape Canaveral, FL, Saturday, December 19, 2026 Local"
+  },
+  {
+   "notam_id": "6/3492",
+   "type": "SPACE OPERATIONS",
+   "description": "Cape Canaveral, FL, Monday, December 21, 2026 Local"
+  },
+  {
+   "notam_id": "6/3493",
+   "type": "SPACE OPERATIONS",
+   "description": "Cape Canaveral, FL, Sunday, December 20, 2026 Local"
+  },
+  {
+   "notam_id": "6/3494",
+   "type": "SPACE OPERATIONS",
+   "description": "Cape Canaveral, FL, Sunday, December 20, 2026 Local"
+  }
+ ],
+ "modified": []
+}

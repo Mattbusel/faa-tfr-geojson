@@ -1,0 +1,66 @@
+{
+ "name": "faa-tfr-geojson",
+ "generated_utc": "2026-12-19T12:45:52Z",
+ "refresh_interval_minutes": 60,
+ "stale_after_utc": "2026-12-19T14:45:52Z",
+ "tfrs": 50,
+ "areas_with_geometry": 42,
+ "tfrs_without_geometry": [
+  "0/0367",
+  "1/5060",
+  "2/8783",
+  "4/1789",
+  "4/2565",
+  "4/9433",
+  "5/3402",
+  "5/6379",
+  "5/6874",
+  "5/7224",
+  "6/0543",
+  "6/1205",
+  "6/1206",
+  "6/1207",
+  "6/3083",
+  "6/3366",
+  "6/8818"
+ ],
+ "active_now": 35,
+ "by_type": {
+  "HAZARDS": 2,
+  "SECURITY": 38,
+  "SPACE OPERATIONS": 4,
+  "SPECIAL": 2,
+  "VIP": 4
+ },
+ "files": {
+  "tfr.geojson": {
+   "bytes": 65607,
+   "sha256": "c780b1d67df34e097ebab98471eed74ef0b3c335468058a9a551e5e76404bd91"
+  },
+  "tfr.json": {
+   "bytes": 284492,
+   "sha256": "508ad35c3df9c490fd2536f8ac4a1e98aaca307572904a65d3443387c238c11e"
+  },
+  "tfr.csv": {
+   "bytes": 12377,
+   "sha256": "19374b453fe88a05a268eb2499a56a5de2989c0f08fe2c57937e3b7dad297c75"
+  },
+  "tfr.kml": {
+   "bytes": 57272,
+   "sha256": "e721581100e6aa0d29da35d8f94d3f7b256e5b884e8d1787ff82bbaaa6227aed"
+  },
+  "changes.json": {
+   "bytes": 969,
+   "sha256": "7c92093047c07d09c8235387e9b8b59875ee987fa1411e33ee02c5aead5c0d2e"
+  }
+ },
+ "source": "FAA tfr.faa.gov (public data, 49 U.S.C.; not an official FAA product)",
+ "license": "CC BY 4.0 for the compilation; FAA source data is public domain",
+ "repository": "https://github.com/Mattbusel/faa-tfr-geojson",
+ "latest": "https://github.com/Mattbusel/faa-tfr-geojson/releases/latest/download/",
+ "premium": {
+  "what": "Live (minutes, not hours) TFR and FAA airspace checks for drone tracks, Remote ID spoofing detection, webhook alerts when a TFR is issued over your sites, and the full TFR history",
+  "url": "https://uas.tensorust.com/?channel=faa-tfr-geojson&utm_source=faa-tfr-geojson"
+ },
+ "disclaimer": "Not for navigation. Always get an official briefing (1800wxbrief.com) before flight."
+}
